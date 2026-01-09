@@ -1,0 +1,19 @@
+// POST /incidents
+{
+  "summary": "Database server down",
+  "type": "DATABASE",
+  "severity": "CRITICAL",
+  "occurredAt": "2025-12-29T10:00:00Z",
+  "payload": { "host": "db01", "error": "timeout" },
+  "resolverGroup": ["65a0b1c2d3e4f5a6b7c8d9e0"]
+}
+
+// POST /incidents/:id/assign
+{
+  "resolverId": "65a0b1c2d3e4f5a6b7c8d9e0"
+}
+
+// POST /incidents/:id/resolve
+{
+  "resolverId": "65a0b1c2d3e4f5a6b7c8d9e0"
+}

@@ -1,0 +1,46 @@
+// POST /incidents
+{
+  "summary": "Database server down",
+  "type": "DATABASE",
+  "severity": "CRITICAL",
+  "occurredAt": "2025-12-29T10:00:00Z",
+  "payload": { "host": "db01", "error": "timeout" },
+  "resolverGroup": ["65a0b1c2d3e4f5a6b7c8d9e0"]
+}
+// Notification triggered on create
+
+// POST /incidents/:id/assign
+{
+  "resolverId": "65a0b1c2d3e4f5a6b7c8d9e0"
+}
+// Notification triggered on assign
+
+// POST /incidents/:id/resolve
+{
+  "resolverId": "65a0b1c2d3e4f5a6b7c8d9e0"
+}
+
+// GET /incidents/:id/status
+// No body required. Returns:
+{
+  "success": true,
+  "data": {
+    "incidentId": "...",
+    "status": "OPEN | ASSIGNED | RESOLVED | ESCALATED | CANCELLED",
+    "assignedTo": "... or null",
+    "updatedAt": "...",
+    "severity": "...",
+    "resolverGroup": [ "..." ]
+  }
+}
+
+// POST /incidents/:id/escalate
+{
+  "actor": "SYSTEM",
+  "note": "timeout trigger"
+}
+// Response:
+{
+  "success": true,
+  "status": "ESCALATED"
+}
